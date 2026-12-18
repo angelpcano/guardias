@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/.nekoweb-api/static/site.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#121214">
+<title>Guardias Comunidades · Reportes</title>
+<style>
+:root{--page:#f4f5f7;--card:#fff;--bord:#d4d6dc;--txt:#18181b;--sub:#52525b;--acc:#18181b;--accT:#fff;--bar:rgba(244,245,247,.9)}
+:root[data-t=dark]{--page:#121214;--card:#18181b;--bord:#34343a;--txt:#f4f4f5;--sub:#a1a1aa;--acc:#f4f4f5;--accT:#18181b;--bar:rgba(18,18,20,.9)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--txt);padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(90px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;-webkit-text-size-adjust:100%}
+.wrap{width:100%;max-width:540px;display:flex;flex-direction:column;gap:18px}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--bord)}
+.ttl{font-size:19px;font-weight:800}.sub{font-size:14px;font-weight:700;color:var(--sub);margin-top:3px}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:var(--txt)}
+.ib{min-height:44px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:700;background:var(--card);border:1px solid var(--bord)}
+.sec{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cnt{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;color:#18181b;border:1px solid rgba(0,0,0,.08)}
+.ct{display:flex;justify-content:space-between;align-items:center}.cl{font-size:14px;font-weight:800}
+.cn{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;background:none;border:none;color:#18181b;padding:0}
+.cb{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:6px}
+.cb button{min-height:46px;border-radius:11px;border:none;font-size:17px;font-weight:900;background:rgba(255,255,255,.78);color:#18181b}
+.cb button:active,.chip:active,.pill:active{transform:scale(.95)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.day{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.day label{font-size:12px;font-weight:800;color:var(--sub)}
+.day div{display:flex;gap:4px}
+.day input{width:100%;min-width:0;font-size:16px;font-weight:800;padding:6px;border-radius:8px;border:1px solid var(--bord);background:var(--page);color:var(--txt)}
+.day button{border-radius:8px;border:1px solid var(--bord);background:var(--card);padding:0 8px;font-size:13px;font-weight:800}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pill{min-height:48px;border-radius:13px;font-size:14px;font-weight:800;background:var(--card);border:1px solid var(--bord)}
+.pill.on{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+.pill.on{color:var(--accT)}
+.f{display:flex;flex-direction:column;gap:8px}
+.f label{font-size:13px;font-weight:700;color:var(--sub);margin-top:4px}
+input.t,textarea{width:100%;border-radius:12px;padding:12px;font:inherit;font-size:16px;line-height:1.5;border:1px solid var(--bord);background:var(--card);color:var(--txt);outline:none;-webkit-appearance:none}
+textarea{resize:vertical}#ed{min-height:320px}#inc{min-height:64px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:999px;border:1px solid var(--bord);background:var(--card);padding:8px 12px;font-size:13.5px;font-weight:700}
+.com{display:grid;grid-template-columns:1fr;gap:6px}
+.com .row{display:flex;gap:6px;align-items:center}.com .row span{font-size:13px;font-weight:800;min-width:96px}
+.com .row input{flex:1;min-width:0}
+details{background:var(--card);border:1px solid var(--bord);border-radius:14px;padding:12px}
+summary{font-weight:800;font-size:15px;cursor:pointer}
+details .f{margin-top:10px}
+pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.5;background:var(--page);border:1px solid var(--bord);border-radius:10px;padding:10px;min-height:20px}
+.bar{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--bord);display:flex;justify-content:center;z-index:50}
+.bar div{width:100%;max-width:540px;display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:8px}
+.bar button{min-height:52px;border-radius:14px;border:none;font-size:15px;font-weight:800;background:var(--card);border:1px solid var(--bord)}
+.bar .m{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--acc);color:var(--accT);padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+#toast.on{opacity:1}
+@media(min-width:600px){body{padding-top:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div><div class="ttl">🛡️ Guardias Comunidades</div><div class="sub" id="sub"></div></div>
+    <div style="display:flex;gap:8px"><button class="ib" id="rstC">↺ 0</button><button class="ib" id="th" style="width:44px;padding:0;font-size:18px">🌙</button></div>
+  </div>
+
+  <div><div class="sec">1. Nuevos socios por tanda</div><div class="grid2" id="cnts"></div></div>
+
+  <div><div class="sec">Total por día (finde)</div><div class="days" id="days"></div></div>
+
+  <div><div class="sec">2. Tanda y datos del reporte</div>
+    <div class="tabs" id="tabs"></div>
+    <div class="f">
+      <label>Post con más interacción</label>
+      <input class="t" id="top" placeholder="Los mantecados: se respira ya la Navidad 🎄">
+      <label>Incidencias y dudas atendidas (vacío = sin incidencias)</label>
+      <textarea id="inc" placeholder="Una línea por incidencia"></textarea>
+      <div class="chips" id="incChips"></div>
+      <label>Destacados (solo salen las Comunidades que rellenes)</label>
+      <div class="com" id="coms"></div>
+      <div class="chips"><button class="chip" id="addCom">＋ Comunidad</button><button class="chip" id="newRep">🧹 Nuevo reporte</button></div>
+    </div>
+  </div>
+
+  <div><div class="sec">3. Revisar y copiar</div><textarea id="ed" placeholder="Pulsa ⚡ Generar y copiar..."></textarea></div>
+
+  <details>
+    <summary>💬 Respuestas rápidas</summary>
+    <div class="f">
+      <input class="t" id="nm" placeholder="Nombre del socio (sustituye Xxx)">
+      <div class="grid2"><button class="pill" data-r="att">ATT</button><button class="pill" data-r="com">COM</button></div>
+      <pre id="rp"></pre>
+      <button class="pill" id="rpCopy">📋 Copiar respuesta</button>
+    </div>
+  </details>
+</div>
+
+<div class="bar"><div>
+  <button class="m" id="gen">⚡ Generar y copiar</button>
+  <button id="cp">📋</button>
+  <button id="sh">↗ Compartir</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const K='angel_guardias_v2';
+const DEF={counts:{manana:0,mediodia:0,tarde:0,noche:0},days:{vie:'',sab:'',dom:''},tanda:'',top:'',inc:'',com:{},name:'',txt:'',dark:null,
+coms:[['Mascotas','🐕'],['Bienestar','😋'],['Recetas','🥘'],['Cervecería','🍻'],['Viajes','✈️'],['Gaming','🎮'],['Belleza','💄'],['Familia','👪']]};
+const load=()=>{let o={};try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+ try{const old=JSON.parse(localStorage.getItem('angel_guardias_cnt_v1'));if(old&&!o.counts)o.counts=old}catch(e){}
+ return Object.assign(JSON.parse(JSON.stringify(DEF)),o)};
+let s=load();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const $=id=>document.getElementById(id);
+const tot=()=>Object.values(s.counts).reduce((a,b)=>a+b,0);
+const hr=new Date().getHours();
+if(!s.tanda)s.tanda=hr<11?'manana':hr<16?'mediodia':hr<21?'tarde':'noche';
+if(s.dark===null)s.dark=hr>=20||hr<7;
+
+const defs=[['manana','Mañana','rgb(254,240,138)'],['mediodia','Mediodía','rgb(254,215,170)'],['tarde','Tarde','rgb(214,195,179)'],['noche','Noche','rgb(191,219,254)']];
+const T={
+manana:{b:'☀️ Mañana',hi:'¡Buenos días, equipo! ☀️',in:'Arrancamos con el primer reporte de las Comunidades.',bye:'¡Que tengáis una buena mañana! 😊'},
+mediodia:{b:'😊 Mediodía',hi:'¡Muy buenas, equipo! 😊',in:'Vamos con el segundo reporte de las Comunidades.',bye:'¡Que aproveche la comida! 🍝'},
+tarde:{b:'🌆 Tarde',hi:'¡Buenas tardes, equipo! 🌆',in:'Vamos con el reporte de la tarde de las Comunidades.',bye:'¡Que tengáis una buena tarde! 🌇'},
+noche:{b:'🌒 Noche',hi:'¡Buenas noches, equipo! 🌒',in:'Vamos con el último reporte de hoy de las Comunidades.',bye:'¡Buena noche! 🌠'}};
+const INC=['Sin incidencias 👏🏼','Borrado post de publicidad de terceros. Recordada la norma de no publicitar.','Queja sobre el trato en tienda: facilitada ayuda para contactar con Atención al Cliente.','Dudas del ChequeAhorro resueltas.'];
+const R={att:'Xxx, muchísimas gracias por tu comentario. Carrefour dispone de un equipo para atender todas las sugerencias y/o comentarios que queráis hacernos llegar. En este link encontrarás las diferentes vías para contactar con los especialistas y directores. Muchas gracias de nuevo: https://www.carrefour.es/contacta-con-nosotros.e',
+com:'Xxx, muchísimas gracias por tu comentario. Queremos escucharte y atenderemos todas las sugerencias y/o comentarios que quieras hacernos llegar. Por favor envíanos toda la información a esta dirección, desde la que podremos atenderte. Muchas gracias de nuevo: es_comunidades_club@carrefour.com'};
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1300)}
+function copy(str,msg){
+ const fb=()=>{const a=document.createElement('textarea');a.value=str;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()};
+ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(str).catch(fb):Promise.resolve(fb())).then(()=>toast(msg||'✔ ¡Copiado!'));
+}
+function head(){
+ const d=Object.values(s.days).reduce((a,b)=>a+(+b||0),0);
+ $('sub').textContent='Hoy: '+tot()+' socios'+(d?' · Finde: '+d:'');
+}
+function renderCnt(){
+ const g=$('cnts');g.innerHTML='';
+ defs.forEach(([k,l,bg])=>{
+  const c=document.createElement('div');c.className='cnt';c.style.background=bg;
+  c.innerHTML=`<div class="ct"><span class="cl">${l}</span><button class="cn" data-k="${k}" data-d="set">${s.counts[k]}</button></div><div class="cb"><button data-k="${k}" data-d="-1">−1</button><button data-k="${k}" data-d="1">+1</button><button data-k="${k}" data-d="10">+10</button></div>`;
+  g.appendChild(c);
+ });head();
+}
+$('cnts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,d=b.dataset.d;
+ if(d==='set'){const v=prompt('Valor de '+k+':',s.counts[k]);if(v===null)return;s.counts[k]=Math.max(0,parseInt(v)||0)}
+ else s.counts[k]=Math.max(0,s.counts[k]+parseInt(d));
+ save();renderCnt()};
+$('rstC').onclick=()=>{if(!tot()||confirm('¿Poner todos los contadores a 0?')){Object.keys(s.counts).forEach(k=>s.counts[k]=0);save();renderCnt()}};
+
+function renderDays(){
+ const g=$('days');g.innerHTML='';
+ [['vie','Viernes'],['sab','Sábado'],['dom','Domingo']].forEach(([k,l])=>{
+  const d=document.createElement('div');d.className='day';
+  d.innerHTML=`<label>${l}</label><div><input type="number" inputmode="numeric" min="0" data-k="${k}" value="${s.days[k]}" placeholder="0"><button data-k="${k}" title="Copiar total de hoy">←</button></div>`;
+  g.appendChild(d)});
+}
+$('days').oninput=e=>{if(e.target.dataset.k){s.days[e.target.dataset.k]=e.target.value;save();head()}};
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.days[b.dataset.k]=tot();save();renderDays();head();toast('Total de hoy → '+b.dataset.k.toUpperCase())};
+
+function renderTabs(){
+ const g=$('tabs');g.innerHTML='';
+ Object.keys(T).forEach(k=>{const b=document.createElement('button');b.className='pill'+(s.tanda===k?' on':'');b.textContent=T[k].b;b.onclick=()=>{s.tanda=k;save();renderTabs()};g.appendChild(b)});
+}
+function renderChips(){
+ const g=$('incChips');g.innerHTML='';
+ INC.slice(1).forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t.split(':')[0].slice(0,34)+'…';b.onclick=()=>{const i=$('inc');i.value=(i.value?i.value+'\n':'')+t;s.inc=i.value;save()};g.appendChild(b)});
+}
+function renderComs(){
+ const g=$('coms');g.innerHTML='';
+ s.coms.forEach(([n,e])=>{const r=document.createElement('div');r.className='row';
+  r.innerHTML=`<span>${e} ${n}</span>`;
+  const i=document.createElement('input');i.className='t';i.value=s.com[n]||'';i.placeholder='…';
+  i.oninput=()=>{s.com[n]=i.value;save()};r.appendChild(i);g.appendChild(r)});
+}
+$('addCom').onclick=()=>{const n=prompt('Nombre de la Comunidad:');if(!n)return;const e=prompt('Emoji:','✨')||'';s.coms.push([n.trim(),e.trim()]);save();renderComs()};
+$('newRep').onclick=()=>{s.top='';s.inc='';s.com={};s.txt='';$('top').value='';$('inc').value='';$('ed').value='';save();renderComs();toast('Reporte limpio')};
+$('top').oninput=e=>{s.top=e.target.value;save()};
+$('inc').oninput=e=>{s.inc=e.target.value;save()};
+$('ed').oninput=e=>{s.txt=e.target.value;save()};
+
+function build(){
+ const L=T[s.tanda];
+ const inc=s.inc.trim()?s.inc.trim().split('\n').filter(Boolean).map(x=>'- '+x.replace(/^-\s*/,'')).join('\n'):INC[0];
+ const lines=s.coms.filter(([n])=>(s.com[n]||'').trim()).map(([n,e])=>`- Comunidad de ${n}: ${s.com[n].trim()} ${e}`).join('\n')||'- Sin novedades destacables 👏🏼';
+ return `${L.hi}\n${L.in}\n\n\n📊 DATOS CLAVE\n- Nuevos socios en total en todas las Comunidades: ${tot()||'XX'} nuevos socios.\n- Post con más interacción: ${s.top.trim()||'Xxxxxx'}\n\n\n⚠️ INCIDENCIAS Y DUDAS ATENDIDAS\n${inc}\n\n\n🔥 DESTACADOS DE CADA COMUNIDAD\n\n${lines}\n\n\n🌀 Cierro el post aquí. ${L.bye}`;
+}
+$('gen').onclick=()=>{const t=build();$('ed').value=t;s.txt=t;save();copy(t,'✔ Reporte generado y copiado')};
+$('cp').onclick=()=>copy($('ed').value);
+$('sh').onclick=()=>{const t=$('ed').value||build();
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});
+ else window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(t),'_blank')};
+
+let cur='';
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{cur=b.dataset.r;showR();copy($('rp').textContent,'✔ Respuesta copiada')});
+function showR(){if(!cur)return;$('rp').textContent=R[cur].replace('Xxx',$('nm').value.trim()||'Xxx')}
+$('nm').oninput=e=>{s.name=e.target.value;save();showR()};
+$('rpCopy').onclick=()=>{if($('rp').textContent)copy($('rp').textContent)};
+
+function theme(){document.documentElement.dataset.t=s.dark?'dark':'light';$('th').textContent=s.dark?'☀️':'🌙';document.querySelector('meta[name=theme-color]').content=s.dark?'#121214':'#f4f5f7'}
+$('th').onclick=()=>{s.dark=!s.dark;save();theme()};
+
+$('top').value=s.top;$('inc').value=s.inc;$('ed').value=s.txt;$('nm').value=s.name;
+theme();renderCnt();renderDays();renderTabs();renderChips();renderComs();
+</script>
+</body>
+</html>
